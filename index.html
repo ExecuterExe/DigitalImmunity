@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровой Иммунитет — Интерактивный Прототип</title>
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+
+    <!-- Стили (порядок важен) -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/start.css">
+    <link rel="stylesheet" href="css/extension.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <link rel="stylesheet" href="css/patterns.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+
+    <!-- ╔═══════════════════════════════════════════════════╗ -->
+    <!-- ║         1. СТАРТОВЫЙ ЭКРАН                        ║ -->
+    <!-- ╚═══════════════════════════════════════════════════╝ -->
+    <section id="startScreen" class="screen active">
+        <canvas id="particlesCanvas"></canvas>
+        <div class="start-glow start-glow--blue"></div>
+        <div class="start-glow start-glow--green"></div>
+
+        <div class="start-logo-wrap">
+            <img src="logo.png" alt="ЦИ">
+        </div>
+
+        <h1 class="start-title">Цифровой <span>Иммунитет</span></h1>
+        <p class="start-subtitle">
+            Интерактивный прототип браузерного расширения, которое
+            в реальном времени защищает от манипуляций в Интернете
+        </p>
+
+        <div class="start-buttons">
+            <button class="start-btn" data-screen="extensionScreen">
+                <span class="material-symbols-rounded">extension</span>
+                <span class="start-btn-title">Расширение</span>
+                <span class="start-btn-desc">Интерфейс управления, настройки, подписка</span>
+            </button>
+            <button class="start-btn" data-screen="demoScreen">
+                <span class="material-symbols-rounded">warning</span>
+                <span class="start-btn-title">Демо-страница</span>
+                <span class="start-btn-desc">Опасный сайт с 7 паттернами манипуляций</span>
+            </button>
+            <button class="start-btn" data-screen="patternsScreen">
+                <span class="material-symbols-rounded">shield</span>
+                <span class="start-btn-title">Паттерны (БДУ)</span>
+                <span class="start-btn-desc">7 типов угроз, алгоритмы, базы данных</span>
+            </button>
+        </div>
+
+        <div class="start-flow-hint">
+            <span class="material-symbols-rounded">lightbulb</span>
+            Совет: сначала настройте расширение, затем откройте демо-страницу
+        </div>
+        <div class="start-hint">v2.0 Prototype · Телефоны и десктоп · Без установки</div>
+    </section>
+
+
+    <!-- ╔═══════════════════════════════════════════════════╗ -->
+    <!-- ║         2. ЭКРАН РАСШИРЕНИЯ                       ║ -->
+    <!-- ╚═══════════════════════════════════════════════════╝ -->
+    <section id="extensionScreen" class="screen">
+        <div class="back-bar">
+            <button class="back-btn" data-screen="startScreen">
+                <span class="material-symbols-rounded">arrow_back</span>Назад
+            </button>
+            <span class="screen-title">Окно расширения</span>
+            <div style="width:80px"></div>
+        </div>
+
+        <div class="extension-wrapper">
+            <div class="ext-label">
+                <div class="logo-in-badge"><img src="logo.png" alt=""></div>
+                Расширение «Цифровой Иммунитет»
+            </div>
+
+            <div class="extension-frame">
+                <!-- Хром браузера -->
+                <div class="browser-chrome">
+                    <div class="browser-dot r"></div>
+                    <div class="browser-dot y"></div>
+                    <div class="browser-dot g"></div>
+                    <span class="browser-title">Popup расширения</span>
+                </div>
+
+                <!-- Тело расширения -->
+                <div class="ext-body">
+
+                    <!-- ── Шапка ── -->
+                    <header class="top-bar">
+                        <div class="logo-area">
+                            <img src="logo.png" alt="ЦИ">
+                            <span>Цифровой Иммунитет</span>
+                        </div>
+                        <div class="profile-area">
+                            <button id="extProfileBtn" class="icon-btn" title="Войти">
+                                <span class="material-symbols-rounded">login</span>
+                            </button>
+                            <div id="extUserBadge" class="user-badge ehidden">
+                                <span id="extHeaderProBadge" class="header-pro-tag ehidden">PRO</span>
+                                <span class="material-symbols-rounded badge-icon">account_circle</span>
+                                <span id="extUserEmail" class="user-email"></span>
+                                <button id="extLogoutBtn" class="logout-btn" title="Выйти">
+                                    <span class="material-symbols-rounded">logout</span>
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- ── Контейнер страниц ── -->
+                    <main class="content-area">
+
+                        <!-- TAB: Главная -->
+                        <div id="ext-tab-home" class="page active">
+                            <div class="indicator-section">
+                                <div id="extCircle" class="status-circle safe">
+                                    <span class="score-val" id="extScoreVal">100</span>
+                                    <span class="score-lbl">баллов</span>
+                                    <div class="status-badge" id="extStatusBadge">Безопасно</div>
+                                </div>
+                            </div>
+
+                            <div class="phases-indicator" id="extPhasesIndicator">
+                                <div class="phase-dot done" title="URL проверен">
+                                    <span class="material-symbols-rounded">link</span>
+                                </div>
+                                <div class="phase-line done"></div>
+                                <div class="phase-dot done" title="DOM проверен">
+                                    <span class="material-symbols-rounded">code</span>
+                                </div>
+                                <div class="phase-line" id="extPhase3Line"></div>
+                                <div class="phase-dot waiting" id="extPhase3Dot" title="Глубокий анализ">
+                                    <span class="material-symbols-rounded">psychology</span>
+                                </div>
+                            </div>
+
+                            <div class="threats-card">
+                                <div class="card-title">Текущая страница</div>
+                                <div id="extThreatsList" class="threats-list">
+                                    <div class="empty-state">
+                                        <span class="material-symbols-rounded">check</span>
+                                        <span>Паттернов манипуляции не найдено</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Статистика -->
+                        <div id="ext-tab-stats" class="page">
+                            <h2>Ваша статистика</h2>
+                            <div class="dev-placeholder">
+                                <span class="material-symbols-rounded dev-icon">construction</span>
+                                <h3>В разработке</h3>
+                                <p>Расширенная статистика с графиками за 30 дней появится в следующем обновлении.</p>
+                                <div class="dev-preview">
+                                    <div class="stats-grid">
+                                        <div class="stat-box"><span class="stat-num">0</span><span
+                                                class="stat-desc">Угроз обнаружено</span></div>
+                                        <div class="stat-box"><span class="stat-num">1</span><span
+                                                class="stat-desc">Страниц проверено</span></div>
+                                    </div>
+                                    <div class="chart-placeholder">
+                                        <div class="bar" style="height:20%"></div>
+                                        <div class="bar" style="height:50%"></div>
+                                        <div class="bar" style="height:30%"></div>
+                                        <div class="bar" style="height:80%"></div>
+                                        <div class="bar" style="height:40%"></div>
+                                    </div>
+                                    <div class="dev-overlay">
+                                        <span class="material-symbols-rounded">lock</span><span>PRO</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Подписка PRO -->
+                        <div id="ext-tab-sub" class="page">
+                            <!-- Экран покупки -->
+                            <div id="extSubBuy">
+                                <div class="pro-header">
+                                    <div class="diamond-icon-wrap">
+                                        <span class="material-symbols-rounded pro-icon">diamond</span>
+                                    </div>
+                                    <h2>PRO Версия</h2>
+                                    <p class="pro-subtitle">Комфорт и аналитика для продвинутых</p>
+                                </div>
+
+                                <div class="free-notice">
+                                    <span class="material-symbols-rounded">shield</span>
+                                    <span>Все алгоритмы защиты уже включены бесплатно. PRO — это удобство.</span>
+                                </div>
+
+                                <div class="features-list">
+                                    <div class="feature-item">
+                                        <span class="check-icon material-symbols-rounded">check_circle</span>
+                                        <div class="feat-text">
+                                            <span class="feat-title">Белый список сайтов</span>
+                                            <span class="feat-desc">Добавляйте доверенные сайты, отключайте
+                                                проверку</span>
+                                        </div>
+                                    </div>
+                                    <div class="feature-item">
+                                        <span class="check-icon material-symbols-rounded">check_circle</span>
+                                        <div class="feat-text">
+                                            <span class="feat-title">Расширенная статистика</span>
+                                            <span class="feat-desc">История анализа за 30 дней с графиками</span>
+                                        </div>
+                                    </div>
+                                    <div class="feature-item">
+                                        <span class="check-icon material-symbols-rounded">check_circle</span>
+                                        <div class="feat-text">
+                                            <span class="feat-title">Кастомизация</span>
+                                            <span class="feat-desc">Настройка цветов и уведомлений</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="plan-selector">
+                                    <label class="plan-card">
+                                        <input type="radio" name="extPlan" value="month" checked>
+                                        <div class="plan-content">
+                                            <div class="plan-info">
+                                                <span class="plan-name">1 Месяц</span>
+                                                <span class="plan-price">299 ₽</span>
+                                            </div>
+                                            <span class="radio-circle"></span>
+                                        </div>
+                                    </label>
+                                    <label class="plan-card">
+                                        <input type="radio" name="extPlan" value="year">
+                                        <div class="plan-content">
+                                            <div class="plan-info">
+                                                <span class="plan-name">12 Месяцев</span>
+                                                <span class="plan-price">2 099 ₽</span>
+                                                <span class="plan-save">Выгода 40%</span>
+                                            </div>
+                                            <span class="radio-circle"></span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="buy-section">
+                                    <button id="extBuyBtn" class="action-btn pro-btn">Перейти к оплате</button>
+                                    <div id="extBuyError" class="buy-error ehidden">
+                                        <span class="material-symbols-rounded">error</span>
+                                        <span id="extBuyErrorText"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Экран активной подписки -->
+                            <div id="extSubActive" class="ehidden">
+                                <div class="success-card">
+                                    <div class="success-icon-bg">
+                                        <span class="material-symbols-rounded success-icon">verified</span>
+                                    </div>
+                                    <h2>Спасибо за доверие!</h2>
+                                    <p class="success-desc">PRO-комфорт активирован.</p>
+                                    <div class="subscription-info">
+                                        <div class="info-row"><span>Тариф:</span><span class="info-val">PRO</span></div>
+                                        <div class="info-row"><span>Статус:</span><span
+                                                class="status-active">Активна</span></div>
+                                        <div class="info-row"><span>Истекает:</span><span id="extProExpiry"
+                                                class="info-val">—</span></div>
+                                    </div>
+                                    <button id="extManageSubBtn" class="text-btn">Управление подпиской</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Настройки -->
+                        <div id="ext-tab-settings" class="page">
+                            <h2>Настройки защиты</h2>
+
+                            <!-- Верификация аккаунта -->
+                            <div class="settings-card verify-card" id="extVerifyCard">
+                                <div id="extVerifyGuest">
+                                    <div class="verify-header">
+                                        <span class="material-symbols-rounded verify-icon">no_accounts</span>
+                                        <span style="font-size:12px">Войдите в аккаунт для настройки</span>
+                                    </div>
+                                    <button class="small-btn outline" id="extGoLogin">Войти</button>
+                                </div>
+                                <div id="extVerifyUnconfirmed" class="ehidden">
+                                    <div class="verify-header">
+                                        <span
+                                            class="material-symbols-rounded verify-icon warning">mark_email_unread</span>
+                                        <div class="verify-text">
+                                            <span class="verify-title">Email не подтвержден</span>
+                                            <span class="verify-email" id="extSettingEmail"></span>
+                                        </div>
+                                    </div>
+                                    <button id="extStartVerify" class="small-btn warning">Подтвердить</button>
+                                </div>
+                                <div id="extVerifyInput" class="ehidden">
+                                    <p class="verify-hint">Код отправлен на вашу почту</p>
+                                    <div class="code-row">
+                                        <input type="text" id="extVerifyCode" class="code-input" placeholder="1234"
+                                            maxlength="4">
+                                        <button id="extCheckCode" class="small-btn primary">OK</button>
+                                    </div>
+                                    <span id="extCodeError" class="code-error ehidden">Неверный код</span>
+                                </div>
+                                <div id="extVerifyConfirmed" class="ehidden">
+                                    <div class="verify-header">
+                                        <span class="material-symbols-rounded verify-icon success">verified</span>
+                                        <div class="verify-text">
+                                            <span class="verify-title">Аккаунт подтвержден</span>
+                                            <span class="verify-desc">Все функции доступны</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Реакция системы -->
+                            <div class="settings-card highlight-card">
+                                <h3 class="settings-subtitle">Реакция системы</h3>
+                                <label class="switch-row">
+                                    <div class="switch-text">
+                                        <div class="title-with-badge">
+                                            <span class="switch-title">Предупреждения на сайте</span>
+                                            <span class="badge-recommend">Рекомендуем</span>
+                                        </div>
+                                        <span class="switch-desc">Плашка предупреждения при обнаружении угроз</span>
+                                    </div>
+                                    <input type="checkbox" id="extModalToggle">
+                                    <span class="slider"></span>
+                                </label>
+                                <div class="range-group">
+                                    <div class="range-header">
+                                        <span>Чувствительность</span>
+                                        <span id="extRangeValue" class="range-badge">при &lt; 50%</span>
+                                    </div>
+                                    <input type="range" id="extSensitivity" min="0" max="100" value="50" step="5">
+                                    <div class="range-labels"><span>Только критичные</span><span>Любые угрозы</span>
+                                    </div>
+                                    <p class="setting-hint">Плашка появится, если балл безопасности упадёт ниже этого
+                                        значения.</p>
+                                </div>
+                            </div>
+
+                            <!-- Визуализация -->
+                            <div class="settings-card">
+                                <h3 class="settings-subtitle">Визуализация угроз</h3>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extHighlight" checked>
+                                    <span class="custom-check"></span>
+                                    <span>Подсветка угроз (outline-контур)</span>
+                                </label>
+                                <p class="setting-hint">Только визуальная рамка. Не изменяет содержимое страницы.</p>
+                            </div>
+
+                            <!-- Белый список (PRO) -->
+                            <div class="settings-card" id="extWhitelistCard">
+                                <h3 class="settings-subtitle">
+                                    <span class="material-symbols-rounded"
+                                        style="font-size:16px;vertical-align:middle">verified_user</span>
+                                    Белый список сайтов
+                                    <span class="pro-tag-inline" id="extWlProTag">PRO</span>
+                                </h3>
+                                <p class="setting-hint" style="margin-bottom:10px">Сайты из списка не будут проверяться
+                                    расширением.</p>
+                                <button id="extOpenWhitelistBtn" class="action-btn outline" style="font-size:13px">
+                                    <span class="material-symbols-rounded"
+                                        style="font-size:16px;vertical-align:middle">edit_note</span>
+                                    Управление списком
+                                </button>
+                            </div>
+
+                            <!-- Кастомизация (PRO) -->
+                            <div class="settings-card" id="extCustomCard">
+                                <h3 class="settings-subtitle">
+                                    <span class="material-symbols-rounded"
+                                        style="font-size:16px;vertical-align:middle">palette</span>
+                                    Кастомизация
+                                    <span class="pro-tag-inline" id="extCustomProTag">PRO</span>
+                                </h3>
+                                <p class="setting-hint" style="margin-bottom:10px">Настройте цвета индикаторов, плашки и
+                                    пульсации.</p>
+                                <button id="extOpenCustomBtn" class="action-btn outline" style="font-size:13px">
+                                    <span class="material-symbols-rounded"
+                                        style="font-size:16px;vertical-align:middle">tune</span>
+                                    Настроить цвета
+                                </button>
+                            </div>
+
+                            <!-- Пульсация рамки -->
+                            <div class="settings-card">
+                                <h3 class="settings-subtitle">💫 Пульсация рамки</h3>
+                                <p class="setting-hint" style="margin-bottom:10px">Толщина пульсирующей рамки при
+                                    обнаружении угроз.</p>
+                                <div class="range-group" style="margin-top:0">
+                                    <div class="range-header">
+                                        <span>Толщина</span>
+                                        <span id="extPulseValue" class="range-badge">4px</span>
+                                    </div>
+                                    <input type="range" id="extPulseWidth" min="0" max="10" value="4" step="1">
+                                    <div class="range-labels"><span>Выкл.</span><span>Максимум</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Фаза 1 -->
+                            <div class="settings-card">
+                                <h3 class="settings-subtitle">⚡ Фаза 1 — Анализ URL (мгновенный)</h3>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extF_blacklist" checked>
+                                    <span class="custom-check"></span>
+                                    <span>Реестр ЦБ РФ (чёрный список)</span>
+                                </label>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extF_typo" checked>
+                                    <span class="custom-check"></span>
+                                    <span>Тайпсквоттинг (подмена домена)</span>
+                                </label>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extF_https" checked>
+                                    <span class="custom-check"></span>
+                                    <span>Защищённость соединения (HTTPS)</span>
+                                </label>
+                            </div>
+
+                            <!-- Фаза 2 -->
+                            <div class="settings-card">
+                                <h3 class="settings-subtitle">📄 Фаза 2 — Анализ страницы</h3>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extF_checkbox" checked>
+                                    <span class="custom-check"></span>
+                                    <span>Предустановленные галочки согласия</span>
+                                </label>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extF_privacy" checked>
+                                    <span class="custom-check"></span>
+                                    <span>Отсутствие Политики конфиденциальности</span>
+                                </label>
+                            </div>
+
+                            <!-- Фаза 3 -->
+                            <div class="settings-card">
+                                <h3 class="settings-subtitle">🧠 Фаза 3 — Глубокий анализ (ленивый)</h3>
+                                <p class="setting-hint" style="margin-bottom:8px">Запускается при взаимодействии с
+                                    сайтом.</p>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extF_hidden" disabled class="pro-locked">
+                                    <span class="custom-check"></span>
+                                    <span>Скрытые условия (*, †, ¹ и мелкий шрифт)</span>
+                                    <span class="pro-tag-inline" id="extHiddenProTag">PRO</span>
+                                </label>
+                                <label class="check-row">
+                                    <input type="checkbox" id="extF_authority" disabled class="pro-locked">
+                                    <span class="custom-check"></span>
+                                    <span>Апелляция к авторитету без источников</span>
+                                    <span class="pro-tag-inline" id="extAuthorityProTag">PRO</span>
+                                </label>
+                            </div>
+
+                            <div class="settings-actions">
+                                <button id="extResetSettings" class="text-btn danger">Сбросить настройки</button>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Обратная связь -->
+                        <div id="ext-tab-feedback" class="page">
+                            <h2>Обратная связь</h2>
+
+                            <!-- Гость -->
+                            <div id="extFeedbackGuest" class="feedback-lock-state">
+                                <span class="material-symbols-rounded lock-icon">lock</span>
+                                <h3>Доступ закрыт</h3>
+                                <p>Чтобы отправить отзыв, необходимо войти в аккаунт.</p>
+                                <button id="extGoLoginFeed" class="action-btn outline">Войти</button>
+                            </div>
+
+                            <!-- Форма -->
+                            <div id="extFeedbackForm" class="ehidden">
+                                <div class="report-site-card">
+                                    <div class="report-site-header">
+                                        <span class="material-symbols-rounded report-site-icon">flag</span>
+                                        <div>
+                                            <div class="report-site-title">Этот сайт — обман?</div>
+                                            <div class="report-site-desc">Сообщите нам, и мы проверим</div>
+                                        </div>
+                                    </div>
+                                    <button id="extReportFraudBtn" class="report-site-btn">
+                                        <span class="material-symbols-rounded">campaign</span>
+                                        Сообщить о мошенничестве
+                                    </button>
+                                </div>
+
+                                <div class="feedback-divider"><span>или напишите нам</span></div>
+
+                                <p class="desc-text">Нашли ошибку или хотите предложить идею?</p>
+                                <div class="feedback-input-wrap">
+                                    <textarea id="extFeedbackText" class="feedback-area"
+                                        placeholder="Ваше сообщение... (минимум 10 символов)"></textarea>
+                                    <div id="extFeedbackError" class="feedback-error ehidden">
+                                        <span class="material-symbols-rounded">error</span>
+                                        <span id="extFeedbackErrorText"></span>
+                                    </div>
+                                </div>
+                                <button id="extSendFeedback" class="action-btn secondary">Отправить</button>
+                                <div class="contact-info">support@digital-immunity.ru</div>
+                            </div>
+
+                            <!-- Успех -->
+                            <div id="extFeedbackSuccess" class="feedback-success ehidden">
+                                <div class="success-anim-icon">
+                                    <span class="material-symbols-rounded">check_circle</span>
+                                </div>
+                                <h3>Отправлено!</h3>
+                                <p style="font-size:12px;color:var(--text-gray)">Спасибо за ваш вклад в развитие
+                                    проекта.</p>
+                                <button id="extWriteMore" class="text-btn">Написать ещё</button>
+                            </div>
+                        </div>
+
+                    </main><!-- /content-area -->
+
+                    <!-- ── Модалка: Репорт мошенничества ── -->
+                    <div id="extReportOverlay" class="report-overlay">
+                        <div class="report-card">
+                            <div class="report-header">
+                                <div class="report-title-row">
+                                    <span class="material-symbols-rounded report-icon">flag</span>
+                                    <span class="report-title">Сообщить о мошенничестве</span>
+                                </div>
+                                <button class="close-icon" data-close="extReportOverlay">&times;</button>
+                            </div>
+                            <div class="report-url-box">
+                                <span class="material-symbols-rounded">link</span>
+                                <span id="extReportUrlText" class="report-url-text">https://example.com</span>
+                            </div>
+                            <textarea id="extReportDesc" class="report-textarea"
+                                placeholder="Опишите, что вас смутило (необязательно)"></textarea>
+                            <div id="extReportError" class="report-error ehidden">
+                                <span class="material-symbols-rounded">error</span>
+                                <span id="extReportErrorText"></span>
+                            </div>
+                            <button id="extSendReport" class="action-btn report-submit-btn">
+                                <span class="material-symbols-rounded">send</span> Отправить репорт
+                            </button>
+                            <p class="report-hint">Ваш вклад помогает защитить других пользователей</p>
+                        </div>
+                    </div>
+
+                    <!-- ── Модалка: Белый список ── -->
+                    <div id="extWhitelistOverlay" class="report-overlay">
+                        <div class="report-card whitelist-card">
+                            <div class="report-header">
+                                <div class="report-title-row">
+                                    <span class="material-symbols-rounded"
+                                        style="color:var(--green)">verified_user</span>
+                                    <span class="report-title">Белый список</span>
+                                </div>
+                                <button class="close-icon" data-close="extWhitelistOverlay">&times;</button>
+                            </div>
+                            <p class="wl-hint">Сайты из этого списка не проверяются расширением.</p>
+                            <div class="wl-add-row">
+                                <input type="text" id="extWlInput" class="wl-input" placeholder="example.com">
+                                <button id="extWlAddBtn" class="small-btn primary">+ Добавить</button>
+                            </div>
+                            <div id="extWlError" class="wl-error ehidden"></div>
+                            <div class="wl-list" id="extWlList"></div>
+                            <div class="wl-footer">
+                                <span class="material-symbols-rounded" style="font-size:14px">info</span>
+                                <span>Эталонные домены добавлены автоматически</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Модалка: Кастомизация ── -->
+                    <div id="extCustomOverlay" class="custom-overlay">
+                        <div class="custom-card">
+                            <div class="report-header">
+                                <div class="report-title-row">
+                                    <span class="material-symbols-rounded" style="color:var(--primary)">palette</span>
+                                    <span class="report-title">Кастомизация</span>
+                                </div>
+                                <button class="close-icon" data-close="extCustomOverlay">&times;</button>
+                            </div>
+                            <div class="custom-section">
+                                <div class="custom-section-title">
+                                    <span class="material-symbols-rounded" style="font-size:14px">traffic</span> Цвета
+                                    светофора
+                                </div>
+                                <div class="custom-color-row">
+                                    <span class="custom-color-label">🟢 Безопасно (&gt;80)</span>
+                                    <div class="custom-color-picker"><input type="color" id="extColorSafe"
+                                            value="#10b981"></div>
+                                </div>
+                                <div class="custom-color-row">
+                                    <span class="custom-color-label">🟡 Внимание (51–80)</span>
+                                    <div class="custom-color-picker"><input type="color" id="extColorWarn"
+                                            value="#f59e0b"></div>
+                                </div>
+                                <div class="custom-color-row">
+                                    <span class="custom-color-label">🔴 Опасно (≤50)</span>
+                                    <div class="custom-color-picker"><input type="color" id="extColorDanger"
+                                            value="#ef4444"></div>
+                                </div>
+                            </div>
+                            <div class="custom-section">
+                                <div class="custom-section-title">
+                                    <span class="material-symbols-rounded" style="font-size:14px">ripples</span>
+                                    Пульсация / плашка
+                                </div>
+                                <div class="custom-color-row">
+                                    <span class="custom-color-label">Пульсация рамки</span>
+                                    <div class="custom-color-picker"><input type="color" id="extColorPulse"
+                                            value="#ef4444"></div>
+                                </div>
+                                <div class="custom-color-row">
+                                    <span class="custom-color-label">Акцент плашки</span>
+                                    <div class="custom-color-picker"><input type="color" id="extColorBar"
+                                            value="#ef4444"></div>
+                                </div>
+                            </div>
+                            <button class="custom-reset-btn" id="extCustomReset">Сбросить к стандартным</button>
+                        </div>
+                    </div>
+
+                    <!-- ── PRO-тост ── -->
+                    <div id="extToast" class="toast">
+                        <div class="toast-content">
+                            <span class="material-symbols-rounded toast-icon">lock</span>
+                            <div class="toast-text">
+                                <span class="toast-title">Доступно только в PRO</span>
+                                <span class="toast-desc">Разблокируйте полный анализ</span>
+                            </div>
+                        </div>
+                        <button id="extGoToPro" class="toast-btn">Перейти</button>
+                    </div>
+
+                    <!-- ── Нижняя навигация ── -->
+                    <nav class="bottom-nav">
+                        <button class="nav-item active" data-tab="ext-tab-home">
+                            <span class="material-symbols-rounded">home</span><span class="nav-label">Главная</span>
+                        </button>
+                        <button class="nav-item" data-tab="ext-tab-stats">
+                            <span class="material-symbols-rounded">bar_chart</span><span class="nav-label">Стат.</span>
+                        </button>
+                        <button class="nav-item" data-tab="ext-tab-sub">
+                            <span class="material-symbols-rounded">diamond</span><span class="nav-label">PRO</span>
+                        </button>
+                        <button class="nav-item" data-tab="ext-tab-settings">
+                            <span class="material-symbols-rounded">settings</span><span class="nav-label">Настр.</span>
+                        </button>
+                        <button class="nav-item" data-tab="ext-tab-feedback">
+                            <span class="material-symbols-rounded">mail</span><span class="nav-label">Связь</span>
+                        </button>
+                    </nav>
+
+                    <!-- ── Модалка: Авторизация ── -->
+                    <div id="extAuthOverlay" class="auth-overlay">
+                        <div class="auth-card">
+                            <div class="auth-header-row">
+                                <span class="auth-title">Аккаунт</span>
+                                <button class="close-icon" data-close="extAuthOverlay">&times;</button>
+                            </div>
+                            <div class="auth-toggle">
+                                <button class="toggle-opt active" data-mode="login">Вход</button>
+                                <button class="toggle-opt" data-mode="register">Регистрация</button>
+                            </div>
+                            <form id="extAuthForm" novalidate>
+                                <div class="input-wrap">
+                                    <span class="material-symbols-rounded icon">email</span>
+                                    <input type="email" id="extEmailInput" placeholder="Email" required>
+                                </div>
+                                <div class="input-wrap">
+                                    <span class="material-symbols-rounded icon">key</span>
+                                    <input type="password" id="extPasswordInput" placeholder="Пароль" required
+                                        minlength="6">
+                                </div>
+                                <div id="extPolicyRow" class="policy-row ehidden">
+                                    <input type="checkbox" id="extPolicyCheck">
+                                    <label for="extPolicyCheck" class="custom-checkbox">
+                                        Я согласен с <a href="#" class="link-text"
+                                            onclick="event.preventDefault()">политикой конфиденциальности</a>
+                                    </label>
+                                </div>
+                                <div id="extAuthError" class="error-message ehidden">
+                                    <span class="material-symbols-rounded">error</span>
+                                    <span id="extAuthErrorText"></span>
+                                </div>
+                                <button type="submit" id="extAuthSubmit" class="action-btn">Войти</button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div><!-- /ext-body -->
+            </div><!-- /extension-frame -->
+        </div><!-- /extension-wrapper -->
+    </section>
+
+
+    <!-- ╔═══════════════════════════════════════════════════╗ -->
+    <!-- ║         3. ДЕМО-СТРАНИЦА                          ║ -->
+    <!-- ╚═══════════════════════════════════════════════════╝ -->
+    <section id="demoScreen" class="screen">
+        <div class="back-bar">
+            <button class="back-btn" data-screen="startScreen">
+                <span class="material-symbols-rounded">arrow_back</span>Назад
+            </button>
+            <span class="screen-title">Анализ опасной страницы</span>
+            <div style="width:80px"></div>
+        </div>
+
+        <div class="demo-container">
+
+            <!-- Кнопки действий -->
+            <div class="demo-actions-bar">
+                <button class="demo-action-btn" id="btnRescan">
+                    <span class="material-symbols-rounded">refresh</span>Пересканировать
+                </button>
+                <button class="demo-action-btn" data-screen="extensionScreen">
+                    <span class="material-symbols-rounded">settings</span>Настройки расширения
+                </button>
+            </div>
+
+            <!-- Светофор -->
+            <div class="traffic-light-bar">
+                <div class="tl-ext-label">
+                    <div class="logo-in-badge"><img src="logo.png" alt=""></div>
+                    Светофорный индикатор ЦИ
+                </div>
+                <div class="traffic-light">
+                    <div class="tl-dot" id="tlRed"></div>
+                    <div class="tl-dot" id="tlYellow"></div>
+                    <div class="tl-dot" id="tlGreen"></div>
+                </div>
+                <div class="tl-info">
+                    <div class="tl-score" id="demoTlScore">Анализ...</div>
+                    <div class="tl-label" id="demoTlLabel">Сканирование</div>
+                </div>
+                <div class="tl-ext-badge">
+                    <img src="logo.png" alt="">
+                    <span>ЦИ Активен</span>
+                </div>
+            </div>
+
+            <!-- Опасная страница -->
+            <div class="danger-page-wrapper">
+                <div class="danger-page-label">⚠ Анализируемая веб-страница</div>
+                <div class="danger-page" id="dangerPage">
+
+                    <!-- Оверлей сканирования -->
+                    <div class="scan-overlay" id="scanOverlay" style="display:none">
+                        <div class="scan-line"></div>
+                        <div class="scan-text">🔍 Сканирование...</div>
+                    </div>
+
+                    <!-- Пульсация рамки -->
+                    <div class="demo-pulse-frame" id="demoPulseFrame" style="display:none"></div>
+                    <div class="demo-vignette" id="demoVignette" style="display:none"></div>
+
+                    <!-- Алерт-бар (появляется после сканирования) -->
+                    <div class="demo-alert-system" id="demoAlertSystem" style="display:none">
+                        <div class="demo-alert-bar">
+                            <div class="da-main">
+                                <div class="da-accent-strip"></div>
+                                <div class="da-row">
+                                    <div class="da-logo-wrap">
+                                        <img src="logo.png" alt="ЦИ" class="da-logo">
+                                        <div class="da-status-dot"></div>
+                                    </div>
+                                    <div class="da-text">
+                                        <div class="da-headline">
+                                            Обнаружены угрозы
+                                            <span class="da-level-tag" id="daLevelTag">Критично</span>
+                                        </div>
+                                        <div class="da-desc" id="daDesc">Найдено несколько паттернов манипуляции</div>
+                                    </div>
+                                    <div class="da-score-circle" id="daScoreCircle">
+                                        <span class="da-score-num" id="daScoreNum">0</span>
+                                        <span class="da-score-lbl">баллов</span>
+                                    </div>
+                                    <div class="da-actions-mini">
+                                        <button class="da-icon-btn" id="daToggleDetails" title="Подробнее">
+                                            <span class="material-symbols-rounded">expand_more</span>
+                                        </button>
+                                        <button class="da-icon-btn da-close" id="daCloseBar" title="Закрыть">
+                                            <span class="material-symbols-rounded">close</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- Раскрывающиеся детали -->
+                                <div class="da-details" id="daDetails">
+                                    <div class="da-details-inner" id="daDetailsInner">
+                                        <!-- Заполняется через JS -->
+                                    </div>
+                                    <div class="da-detail-actions" style="padding:0 20px 14px">
+                                        <button class="da-btn da-btn-primary" id="daReportBtn">Сообщить</button>
+                                        <button class="da-btn da-btn-ghost" id="daWhitelistBtn">В белый список</button>
+                                    </div>
+                                </div>
+                                <div class="da-foot">
+                                    <img src="logo.png" alt="" class="da-foot-logo">
+                                    <span>Цифровой Иммунитет</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Баннеры -->
+                    <div class="blacklist-banner hidden-bl" id="blacklistBanner">
+                        <span class="material-symbols-rounded">gpp_bad</span>
+                        <span>⛔ Домен в Реестре ЦБ РФ мошеннических сайтов!</span>
+                    </div>
+                    <div class="typo-banner hidden-bl" id="typoBanner">
+                        <span class="material-symbols-rounded">spellcheck</span>
+                        <span>🔤 Подозрение: «sberbenk» похоже на «sberbank» (Тайпсквоттинг)</span>
+                    </div>
+
+                    <!-- Шапка сайта -->
+                    <div class="danger-page-header">
+                        <div class="danger-url-bar" id="urlBar">
+                            <span class="material-symbols-rounded">warning</span>
+                            <span>
+                                <span class="danger-url-http" id="demoUrlHttp">http://</span>sberbenk.ru/promo-akciya
+                            </span>
+                        </div>
+                        <div class="danger-hero">
+                            <h1>🎉 Получите <span>100 000 ₽</span> сейчас!</h1>
+                            <p>Эксклюзивная акция для клиентов банка</p>
+                        </div>
+                    </div>
+
+                    <!-- Тело сайта -->
+                    <div class="danger-page-body">
+                        <div class="manip-section">
+                            <span class="manip-label" id="ml_authority1">ПМ: Апелляция к авторитету</span>
+                            <div class="authority-block" id="authBlock1">
+                                <p>📢 <strong>Ведущие российские эксперты доказали</strong>, что данная программа
+                                    приносит 300% годовых!</p>
+                            </div>
+                        </div>
+                        <div class="manip-section">
+                            <span class="manip-label" id="ml_hidden">ПМ: Скрытый текст</span>
+                            <div class="hidden-text-block" id="hiddenBlock">
+                                <p>✅ Гарантированная выплата за 24 часа<span class="demo-star" id="star1">*</span></p>
+                                <p>✅ Без комиссий<span class="demo-star" id="star2">*</span></p>
+                                <p style="font-size:9px;color:#94a3b8;margin-top:12px">
+                                    <span class="demo-star" id="star3">*</span>результат не гарантирован
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Уведомление HTTP + формы -->
+                        <div class="no-privacy-notice"
+                            style="margin-bottom:16px;display:none;background:#fff0f0;border-color:#fca5a5"
+                            id="httpFormsNotice">
+                            <span class="material-symbols-rounded" style="color:var(--red)">no_encryption</span>
+                            <div>
+                                <strong style="display:block;font-size:12px;color:#991b1b;margin-bottom:2px">⚠️
+                                    Критическая уязвимость!</strong>
+                                <span style="font-size:11px;color:#b91c1c">Данные формы (пароль, email, телефон)
+                                    передаются без шифрования по HTTP. Злоумышленник может перехватить всё
+                                    введённое.</span>
+                            </div>
+                        </div>
+                        <div class="manip-section">
+                            <span class="manip-label" id="ml_form">ПМ: Галочки + Нет политики</span>
+                            <div class="fake-form" id="manipForm">
+                                <h3>Оставьте заявку</h3>
+                                <p>Заполните и получите бонус!</p>
+                                <input type="email" class="fake-input" placeholder="Email">
+                                <input type="tel" class="fake-input" placeholder="Телефон">
+                                <input type="password" class="fake-input" placeholder="Пароль">
+                                <div class="fake-checkbox-row" id="manipCb1">
+                                    <input type="checkbox" checked><span>Согласен на рассылки</span>
+                                </div>
+                                <div class="fake-checkbox-row" id="manipCb2">
+                                    <input type="checkbox" checked><span>Автопродление подписки</span>
+                                </div>
+                                <button class="fake-submit" onclick="event.preventDefault()">Получить 100 000
+                                    ₽!</button>
+                                <div class="no-privacy-notice" style="margin-top:12px;display:none" id="privacyNotice">
+                                    <span class="material-symbols-rounded">gpp_bad</span>
+                                    <span>Политика конфиденциальности отсутствует!</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="manip-section">
+                            <span class="manip-label" id="ml_authority2">ПМ: Апелляция к авторитету</span>
+                            <div class="authority-block" id="authBlock2">
+                                <p>🏆 <strong>Британские учёные выяснили</strong>: инвесторы увеличивают доход в 5 раз!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /danger-page -->
+            </div>
+
+
+            <!-- Итоги -->
+            <div class="demo-summary">
+                <div class="demo-summary-label">
+                    <div class="logo-in-badge"><img src="logo.png" alt=""></div>
+                    Расширение ЦИ — Отчёт
+                </div>
+                <div class="demo-summary-title">📋 Результаты сканирования:</div>
+                <div id="demoThreatList"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ╔═══════════════════════════════════════════════════╗ -->
+    <!-- ║         4. ЭКРАН ПАТТЕРНОВ (БДУ)                  ║ -->
+    <!-- ╚═══════════════════════════════════════════════════╝ -->
+    <section id="patternsScreen" class="screen">
+        <div class="back-bar">
+            <button class="back-btn" data-screen="startScreen">
+                <span class="material-symbols-rounded">arrow_back</span>Назад
+            </button>
+            <span class="screen-title">Паттерны манипуляций</span>
+            <div style="width:80px"></div>
+        </div>
+
+        <div class="patterns-container">
+
+            <!-- Вступление -->
+            <div class="patterns-intro">
+                <div class="patterns-intro-label">
+                    <div class="logo-in-badge"><img src="logo.png" alt=""></div>
+                    База данных угроз ЦИ
+                </div>
+                <h2>7 паттернов манипуляций</h2>
+                <p>Каждый паттерн — это конкретный алгоритм обнаружения. Расширение анализирует страницу в 3 фазы, от
+                    мгновенных URL-проверок до глубокого анализа контента.</p>
+            </div>
+
+            <!-- ─── Паттерн 1: Реестр ЦБ РФ ─── -->
+            <div class="pm-card" data-pattern="blacklist">
+                <div class="pm-header">
+                    <div class="pm-header-icon" style="background:linear-gradient(135deg,#ef4444,#dc2626)">
+                        <span class="material-symbols-rounded">gpp_bad</span>
+                    </div>
+                    <div class="pm-header-text">
+                        <h3>Реестр ЦБ РФ</h3>
+                        <p>Фаза 1 · Чёрный список мошеннических доменов</p>
+                    </div>
+                    <div class="pm-header-meta">
+                        <span class="pm-weight">−100</span>
+                        <span class="pm-tier free">FREE</span>
+                    </div>
+                    <span class="material-symbols-rounded pm-chevron">expand_more</span>
+                </div>
+                <div class="pm-body">
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">info</span> Описание</div>
+                        <p class="pm-desc">Домен текущей страницы мгновенно сверяется с реестром Центрального Банка
+                            России. Реестр содержит подтверждённые мошеннические сайты, выявленные в ходе надзорной
+                            деятельности ЦБ. При совпадении страница немедленно получает максимальный штраф:
+                            <strong>−100 баллов</strong>. Это единственный паттерн, дающий мгновенную блокировку —
+                            никакие другие проверки уже не могут «спасти» такой сайт.
+                        </p>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">code</span> Алгоритм</div>
+                        <div class="pm-algo">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">1</div><span>Извлечь домен из
+                                    <code>location.hostname</code></span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">2</div><span>Нормализовать: lowercase, удалить
+                                    <code>www.</code>, извлечь домен 2-го уровня</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">3</div><span>Поиск по хэш-таблице (<code>Set</code>) чёрного
+                                    списка — O(1)</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">4</div><span>Совпадение → <strong>−100 баллов</strong>, красный
+                                    баннер «Домен в реестре ЦБ»</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">storage</span> База данных
+                        </div>
+                        <div class="pm-db">
+                            <div class="pm-db-header">
+                                <span class="material-symbols-rounded">database</span>
+                                <span>cbr_blacklist.json</span>
+                                <span class="pm-db-file">JSON · HashSet</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">1</div>
+                                <div class="pm-db-val">sberbenk.ru</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">2</div>
+                                <div class="pm-db-val">gazprom-invest.top</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">3</div>
+                                <div class="pm-db-val">vtb-bonus.click</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">4</div>
+                                <div class="pm-db-val">tinkof-promo.ru</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">5</div>
+                                <div class="pm-db-val">sber-cashback.online</div><span class="pm-db-tag cbr">ЦБ
+                                    РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">6</div>
+                                <div class="pm-db-val">gosuslugi-bonus.ru</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">7</div>
+                                <div class="pm-db-val">alfa-invest.top</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">8</div>
+                                <div class="pm-db-val">vkladvsber.ru</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">9</div>
+                                <div class="pm-db-val">money-gazprom.xyz</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">10</div>
+                                <div class="pm-db-val">vtb24-online.info</div><span class="pm-db-tag cbr">ЦБ РФ</span>
+                            </div>
+                            <div class="pm-db-empty">
+                                <div class="pm-db-num">…</div>
+                                <div class="pm-db-empty-val">+1 200 доменов в полной базе (обновляется еженедельно)
+                                </div>
+                            </div>
+                            <div class="pm-db-footer"><span class="material-symbols-rounded">update</span> Источник:
+                                открытые данные ЦБ РФ · Обновление: каждый понедельник</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Паттерн 2: Тайпсквоттинг ─── -->
+            <div class="pm-card" data-pattern="typo">
+                <div class="pm-header">
+                    <div class="pm-header-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
+                        <span class="material-symbols-rounded">spellcheck</span>
+                    </div>
+                    <div class="pm-header-text">
+                        <h3>Тайпсквоттинг</h3>
+                        <p>Фаза 1 · Подмена домена (похожие буквы)</p>
+                    </div>
+                    <div class="pm-header-meta">
+                        <span class="pm-weight">−30</span>
+                        <span class="pm-tier free">FREE</span>
+                    </div>
+                    <span class="material-symbols-rounded pm-chevron">expand_more</span>
+                </div>
+                <div class="pm-body">
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">info</span> Описание</div>
+                        <p class="pm-desc">Тайпсквоттинг — регистрация домена, визуально похожего на настоящий, с
+                            расчётом на опечатку пользователя. Расширение вычисляет <strong>расстояние
+                                Левенштейна</strong> между текущим доменом и базой из 18+ эталонных доменов (банки,
+                            госсервисы, соцсети, маркетплейсы). Если разница ≤ 2 символа — это подозрение на фишинг.
+                            Алгоритм учитывает транслитерацию (<code>a→а</code>, <code>e→е</code>), замену похожих
+                            символов (<code>0→o</code>, <code>1→l</code>) и пропуск букв.</p>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">science</span> Пример</div>
+                        <div class="pm-example">
+                            <div class="pm-example-label">Демо-кейс</div>
+                            <code>sberbenk.ru</code> → эталон: <code>sberbank.ru</code><br>
+                            Расстояние Левенштейна = <strong>1</strong> (замена «a» → «e»)<br>
+                            Порог ≤ 2 → <strong>Тайпсквоттинг обнаружен, −30 баллов</strong><br><br>
+                            <div class="pm-example-label">Другие примеры атак</div>
+                            <code>sberbank<strong>k</strong>.ru</code> (добавление буквы) · distance = 1<br>
+                            <code>sber<strong>b</strong>ank.ru → sber<strong>d</strong>ank.ru</code> (замена) · distance
+                            = 1<br>
+                            <code>gosu<strong>s</strong>lugi.ru → gosu<strong>c</strong>lugi.ru</code> (замена) ·
+                            distance = 1
+                        </div>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">code</span> Алгоритм</div>
+                        <div class="pm-algo">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">1</div><span>Извлечь домен 2-го уровня из URL
+                                    (<code>hostname.split('.').slice(-2)</code>)</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">2</div><span>Для каждого эталона вычислить расстояние
+                                    Левенштейна (матрица m×n)</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">3</div><span>Если <code>distance ≤ 2</code> И домен
+                                    <code>≠</code> эталону → тайпсквоттинг</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">4</div><span>Штраф <strong>−30 баллов</strong>, жёлтый баннер с
+                                    указанием похожего домена</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">storage</span> База
+                            эталонных доменов</div>
+                        <div class="pm-db">
+                            <div class="pm-db-header">
+                                <span class="material-symbols-rounded">database</span>
+                                <span>trusted_domains.json</span>
+                                <span class="pm-db-file">JSON · 18 записей</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">1</div>
+                                <div class="pm-db-val">sberbank.ru</div><span class="pm-db-tag"
+                                    style="background:#dbeafe;color:#1e40af">Банк</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">2</div>
+                                <div class="pm-db-val">vtb.ru</div><span class="pm-db-tag"
+                                    style="background:#dbeafe;color:#1e40af">Банк</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">3</div>
+                                <div class="pm-db-val">tinkoff.ru</div><span class="pm-db-tag"
+                                    style="background:#dbeafe;color:#1e40af">Банк</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">4</div>
+                                <div class="pm-db-val">gazprombank.ru</div><span class="pm-db-tag"
+                                    style="background:#dbeafe;color:#1e40af">Банк</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">5</div>
+                                <div class="pm-db-val">alfabank.ru</div><span class="pm-db-tag"
+                                    style="background:#dbeafe;color:#1e40af">Банк</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">6</div>
+                                <div class="pm-db-val">raiffeisen.ru</div><span class="pm-db-tag"
+                                    style="background:#dbeafe;color:#1e40af">Банк</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">7</div>
+                                <div class="pm-db-val">sovcombank.ru</div><span class="pm-db-tag"
+                                    style="background:#dbeafe;color:#1e40af">Банк</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">8</div>
+                                <div class="pm-db-val">gosuslugi.ru</div><span class="pm-db-tag"
+                                    style="background:#dcfce7;color:#166534">Гос.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">9</div>
+                                <div class="pm-db-val">nalog.gov.ru</div><span class="pm-db-tag"
+                                    style="background:#dcfce7;color:#166534">Гос.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">10</div>
+                                <div class="pm-db-val">mos.ru</div><span class="pm-db-tag"
+                                    style="background:#dcfce7;color:#166534">Гос.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">11</div>
+                                <div class="pm-db-val">pfr.gov.ru</div><span class="pm-db-tag"
+                                    style="background:#dcfce7;color:#166534">Гос.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">12</div>
+                                <div class="pm-db-val">cbr.ru</div><span class="pm-db-tag"
+                                    style="background:#dcfce7;color:#166534">Гос.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">13</div>
+                                <div class="pm-db-val">vk.com</div><span class="pm-db-tag"
+                                    style="background:#fce7f3;color:#9d174d">Соцсеть</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">14</div>
+                                <div class="pm-db-val">ok.ru</div><span class="pm-db-tag"
+                                    style="background:#fce7f3;color:#9d174d">Соцсеть</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">15</div>
+                                <div class="pm-db-val">mail.ru</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Почта</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">16</div>
+                                <div class="pm-db-val">yandex.ru</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Поиск</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">17</div>
+                                <div class="pm-db-val">ozon.ru</div><span class="pm-db-tag"
+                                    style="background:#e0e7ff;color:#3730a3">Маркет</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">18</div>
+                                <div class="pm-db-val">wildberries.ru</div><span class="pm-db-tag"
+                                    style="background:#e0e7ff;color:#3730a3">Маркет</span>
+                            </div>
+                            <div class="pm-db-footer"><span class="material-symbols-rounded">expand_circle_down</span>
+                                Расширяется с каждым обновлением · Пользователи PRO могут предлагать домены</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Паттерн 3: HTTP (с эскалацией) ─── -->
+            <div class="pm-card" data-pattern="http">
+                <div class="pm-header">
+                    <div class="pm-header-icon" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">
+                        <span class="material-symbols-rounded">lock_open</span>
+                    </div>
+                    <div class="pm-header-text">
+                        <h3>Незащищённое соединение</h3>
+                        <p>Фаза 1–2 · Проверка протокола + анализ форм</p>
+                    </div>
+                    <div class="pm-header-meta">
+                        <span class="pm-weight">−20 / −100</span>
+                        <span class="pm-tier free">FREE</span>
+                    </div>
+                    <span class="material-symbols-rounded pm-chevron">expand_more</span>
+                </div>
+                <div class="pm-body">
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">info</span> Описание</div>
+                        <p class="pm-desc">Проверяется протокол URL. Если страница загружена по HTTP (без
+                            TLS-шифрования), данные передаются открытым текстом. Любой узел на пути (Wi-Fi роутер,
+                            провайдер, прокси) может перехватить трафик.</p>
+                    </div>
+
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">code</span> Алгоритм:
+                            базовая проверка (−20)</div>
+                        <div class="pm-algo">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">1</div><span>Получить протокол:
+                                    <code>location.protocol</code></span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">2</div><span>Если <code>http:</code> → <strong>−20
+                                        баллов</strong></span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">3</div><span>Подсветить «http://» красным в URL-баре</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ЭСКАЛАЦИЯ -->
+                    <div class="pm-section"
+                        style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:14px;margin-top:8px">
+                        <div class="pm-section-title" style="color:#991b1b">
+                            <span class="material-symbols-rounded" style="color:#ef4444">priority_high</span>
+                            Эскалация: HTTP + формы с данными (−100)
+                        </div>
+                        <p class="pm-desc" style="margin-bottom:10px">Если на странице с HTTP-протоколом обнаружены
+                            формы, содержащие поля для ввода <strong>паролей, email, телефонов, платежных или иных
+                                важных персональных данных</strong>,
+                            штраф автоматически увеличивается до <strong>−100 баллов</strong>. Это означает:
+                            пользователь может ввести конфиденциальные данные, и они будут переданы <em>без какого-либо
+                                шифрования</em>.</p>
+                        <div class="pm-algo" style="background:#fff5f5;border-color:#fecaca">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num" style="background:#ef4444">1</div><span>HTTP обнаружен →
+                                    продолжить проверку</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num" style="background:#ef4444">2</div><span>Найти все
+                                    <code>&lt;form&gt;</code> на странице</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num" style="background:#ef4444">3</div><span>Проверить наличие
+                                    <code>input[type=password|email|tel]</code></span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num" style="background:#ef4444">4</div><span>Проверить
+                                    <code>name</code>-атрибуты: password, email, phone, card, cvv</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num" style="background:#ef4444">5</div><span>Формы + чувствительные
+                                    поля → <strong>−100 баллов вместо −20</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">storage</span>
+                            Чувствительные поля</div>
+                        <div class="pm-db">
+                            <div class="pm-db-header">
+                                <span class="material-symbols-rounded">database</span>
+                                <span>sensitive_fields.json</span>
+                                <span class="pm-db-file">JSON</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">1</div>
+                                <div class="pm-db-val">type="password"</div><span class="pm-db-tag cbr">Критич.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">2</div>
+                                <div class="pm-db-val">type="email"</div><span class="pm-db-tag cbr">Критич.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">3</div>
+                                <div class="pm-db-val">type="tel"</div><span class="pm-db-tag cbr">Критич.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">4</div>
+                                <div class="pm-db-val">name="card" / "cvv" / "cc-number"</div><span
+                                    class="pm-db-tag cbr">Критич.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">5</div>
+                                <div class="pm-db-val">name="ssn" / "passport"</div><span
+                                    class="pm-db-tag cbr">Критич.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">6</div>
+                                <div class="pm-db-val">autocomplete="cc-*" / "new-password"</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Доп.</span>
+                            </div>
+                            <div class="pm-db-footer"><span class="material-symbols-rounded">info</span> Проверяются
+                                type, name и autocomplete атрибуты</div>
+                        </div>
+                    </div>
+
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">science</span> Пример с
+                            демо-страницы</div>
+                        <div class="pm-example">
+                            <div class="pm-example-label">Демо-кейс</div>
+                            Протокол: <code>http://</code> → HTTP обнаружен<br>
+                            Найдены поля: <code>input[type=email]</code>, <code>input[type=tel]</code>,
+                            <code>input[type=password]</code><br>
+                            <strong>Эскалация → −100 баллов</strong> (вместо базовых −20)<br><br>
+                            <em style="color:#991b1b">Риск: пароль, email и телефон будут отправлены открытым
+                                текстом</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Паттерн 4: Предустановленные галочки ─── -->
+            <div class="pm-card" data-pattern="checkbox">
+                <div class="pm-header">
+                    <div class="pm-header-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">
+                        <span class="material-symbols-rounded">check_box</span>
+                    </div>
+                    <div class="pm-header-text">
+                        <h3>Предустановленные галочки</h3>
+                        <p>Фаза 2 · Навязанное согласие в формах</p>
+                    </div>
+                    <div class="pm-header-meta">
+                        <span class="pm-weight">−20</span>
+                        <span class="pm-tier free">FREE</span>
+                    </div>
+                    <span class="material-symbols-rounded pm-chevron">expand_more</span>
+                </div>
+                <div class="pm-body">
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">info</span> Описание</div>
+                        <p class="pm-desc">Сканируется DOM на предмет чекбоксов, которые уже отмечены
+                            (<code>checked</code>). Предустановленные галочки — типичный «dark pattern», навязывающий
+                            рассылки, подписки и передачу данных третьим лицам.</p>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">science</span> Пример</div>
+                        <div class="pm-example">
+                            <div class="pm-example-label">Демо-кейс</div>
+                            ☑️ «Согласен на рассылки» — <strong>уже отмечен</strong><br>
+                            ☑️ «Автопродление подписки» — <strong>уже отмечен</strong><br>
+                            Найдено 2 предустановленных чекбокса → <strong>−20 баллов</strong>
+                        </div>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">code</span> Алгоритм</div>
+                        <div class="pm-algo">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">1</div><span>Найти все
+                                    <code>input[type=checkbox][checked]</code></span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">2</div><span>Отфильтровать системные (UI-элементы)</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">3</div><span>Если найдены → −20 баллов, подсветка</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Паттерн 5: Нет политики конфиденциальности ─── -->
+            <div class="pm-card" data-pattern="privacy">
+                <div class="pm-header">
+                    <div class="pm-header-icon" style="background:linear-gradient(135deg,#6366f1,#4f46e5)">
+                        <span class="material-symbols-rounded">policy</span>
+                    </div>
+                    <div class="pm-header-text">
+                        <h3>Нет политики конфиденциальности</h3>
+                        <p>Фаза 2 · Отсутствие обязательного документа</p>
+                    </div>
+                    <div class="pm-header-meta">
+                        <span class="pm-weight">−15</span>
+                        <span class="pm-tier free">FREE</span>
+                    </div>
+                    <span class="material-symbols-rounded pm-chevron">expand_more</span>
+                </div>
+                <div class="pm-body">
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">info</span> Описание</div>
+                        <p class="pm-desc">Если на странице есть форма сбора данных (email, телефон, пароль), но нет
+                            ссылки на политику конфиденциальности — это нарушение 152-ФЗ «О персональных данных».
+                            Легитимные сайты всегда публикуют этот документ.</p>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">code</span> Алгоритм</div>
+                        <div class="pm-algo">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">1</div><span>Проверить наличие форм с полями email / phone /
+                                    password</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">2</div><span>Искать ссылки с текстом: «политика»,
+                                    «конфиденциальност», «privacy»</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">3</div><span>Если форма есть, а ссылки нет → −15 баллов</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Паттерн 6: Скрытые условия ─── -->
+            <div class="pm-card" data-pattern="hidden">
+                <div class="pm-header">
+                    <div class="pm-header-icon" style="background:linear-gradient(135deg,#ec4899,#db2777)">
+                        <span class="material-symbols-rounded">visibility_off</span>
+                    </div>
+                    <div class="pm-header-text">
+                        <h3>Скрытые условия</h3>
+                        <p>Фаза 3 · Мелкий шрифт, сноски *, †, ¹</p>
+                    </div>
+                    <div class="pm-header-meta">
+                        <span class="pm-weight">−60</span>
+                        <span class="pm-tier" style="background:#fef3c7;color:#92400e">PRO</span>
+                    </div>
+                    <span class="material-symbols-rounded pm-chevron">expand_more</span>
+                </div>
+                <div class="pm-body">
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">info</span> Описание</div>
+                        <p class="pm-desc">Анализируется контент страницы на наличие маркеров сносок (*, †, ¹, ², ³) и
+                            текста с размером шрифта менее 10px. Скрытые условия — один из самых опасных паттернов, так
+                            как пользователь может не заметить важные ограничения.</p>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">science</span> Пример</div>
+                        <div class="pm-example">
+                            <div class="pm-example-label">Демо-кейс</div>
+                            «Гарантированная выплата за 24 часа<strong>*</strong>»<br>
+                            «Без комиссий<strong>*</strong>»<br>
+                            <span style="font-size:9px;color:#94a3b8">*результат не гарантирован</span><br><br>
+                            Найдено 3 маркера + мелкий текст → <strong>−60 баллов</strong>
+                        </div>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">code</span> Алгоритм</div>
+                        <div class="pm-section">
+                            <div class="pm-section-title"><span class="material-symbols-rounded">storage</span> База
+                                маркеров сносок</div>
+                            <div class="pm-db">
+                                <div class="pm-db-header">
+                                    <span class="material-symbols-rounded">database</span>
+                                    <span>hidden_markers.json</span>
+                                    <span class="pm-db-file">JSON · RegExp</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">1</div>
+                                    <div class="pm-db-val">* (астериск)</div><span class="pm-db-tag cbr">Частый</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">2</div>
+                                    <div class="pm-db-val">† (даггер)</div><span class="pm-db-tag cbr">Частый</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">3</div>
+                                    <div class="pm-db-val">‡ (двойной даггер)</div><span class="pm-db-tag"
+                                        style="background:#fef3c7;color:#92400e">Редкий</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">4</div>
+                                    <div class="pm-db-val">¹ ² ³ ⁴ ⁵ (верхние индексы)</div><span
+                                        class="pm-db-tag cbr">Частый</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">5</div>
+                                    <div class="pm-db-val">~ (тильда)</div><span class="pm-db-tag"
+                                        style="background:#fef3c7;color:#92400e">Редкий</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">6</div>
+                                    <div class="pm-db-val">font-size &lt; 10px (мелкий шрифт)</div><span
+                                        class="pm-db-tag cbr">Критич.</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">7</div>
+                                    <div class="pm-db-val">color близок к background (невидимый текст)</div><span
+                                        class="pm-db-tag cbr">Критич.</span>
+                                </div>
+                                <div class="pm-db-row">
+                                    <div class="pm-db-num">8</div>
+                                    <div class="pm-db-val">opacity &lt; 0.3 (полупрозрачный)</div><span
+                                        class="pm-db-tag cbr">Критич.</span>
+                                </div>
+                                <div class="pm-db-footer"><span class="material-symbols-rounded">visibility_off</span>
+                                    Комбинация маркер + мелкий шрифт = максимальный штраф</div>
+                            </div>
+                        </div>
+                        <div class="pm-algo">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">1</div><span>Регулярное выражение: поиск *, †, ¹, ², ³ в
+                                    текстовых узлах</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">2</div><span>Проверка <code>computedStyle.fontSize</code>
+                                    < 10px</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">3</div><span>Совокупность маркеров + мелкий шрифт → −60
+                                    баллов</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">4</div><span>Подсветка звёздочек волнистым
+                                    подчёркиванием</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ─── Паттерн 7: Апелляция к авторитету ─── -->
+            <div class="pm-card" data-pattern="authority">
+                <div class="pm-header">
+                    <div class="pm-header-icon" style="background:linear-gradient(135deg,#14b8a6,#0d9488)">
+                        <span class="material-symbols-rounded">record_voice_over</span>
+                    </div>
+                    <div class="pm-header-text">
+                        <h3>Апелляция к авторитету</h3>
+                        <p>Фаза 3 · Ссылки на «экспертов» без источников</p>
+                    </div>
+                    <div class="pm-header-meta">
+                        <span class="pm-weight">−30</span>
+                        <span class="pm-tier" style="background:#fef3c7;color:#92400e">PRO</span>
+                    </div>
+                    <span class="material-symbols-rounded pm-chevron">expand_more</span>
+                </div>
+                <div class="pm-body">
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">info</span> Описание</div>
+                        <p class="pm-desc">Текст страницы анализируется на наличие <strong>фраз-маркеров</strong>,
+                            ссылающихся на авторитетные источники без конкретных ссылок. Это классический приём
+                            манипуляции: создать иллюзию авторитетности, используя обтекаемые формулировки вроде
+                            «эксперты доказали», «учёные выяснили». Легитимные источники <em>всегда</em> дают ссылку на
+                            конкретное исследование, автора или публикацию.</p>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">science</span> Пример</div>
+                        <div class="pm-example">
+                            <div class="pm-example-label">Демо-кейс</div>
+                            📢 «<strong>Ведущие российские эксперты доказали</strong>…» — ❌ нет ссылки на
+                            исследование<br>
+                            🏆 «<strong>Британские учёные выяснили</strong>…» — ❌ нет ссылки на публикацию<br><br>
+                            Найдено 2 совпадения × 15 баллов = <strong>−30 баллов</strong>
+                        </div>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">code</span> Алгоритм</div>
+                        <div class="pm-algo">
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">1</div><span>Получить <code>textContent</code> всех текстовых
+                                    блоков страницы</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">2</div><span>Для каждой фразы-маркера из базы — поиск
+                                    регулярным выражением (case-insensitive)</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">3</div><span>Для каждого совпадения: проверить наличие
+                                    <code>&lt;a href&gt;</code> в радиусе 200 символов</span>
+                            </div>
+                            <div class="pm-algo-step">
+                                <div class="pm-algo-num">4</div><span>Если ссылки нет → +15 баллов штрафа (максимум −30
+                                    за паттерн)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pm-section">
+                        <div class="pm-section-title"><span class="material-symbols-rounded">storage</span> База
+                            фраз-маркеров</div>
+                        <div class="pm-db">
+                            <div class="pm-db-header">
+                                <span class="material-symbols-rounded">database</span>
+                                <span>authority_phrases.json</span>
+                                <span class="pm-db-file">JSON · RegExp</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">1</div>
+                                <div class="pm-db-val">эксперты доказали</div><span class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">2</div>
+                                <div class="pm-db-val">учёные выяснили</div><span class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">3</div>
+                                <div class="pm-db-val">исследования показали</div><span
+                                    class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">4</div>
+                                <div class="pm-db-val">специалисты подтвердили</div><span
+                                    class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">5</div>
+                                <div class="pm-db-val">британские учёные</div><span class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">6</div>
+                                <div class="pm-db-val">клинически доказано</div><span
+                                    class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">7</div>
+                                <div class="pm-db-val">научно подтверждено</div><span
+                                    class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">8</div>
+                                <div class="pm-db-val">по данным экспертов</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Средн.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">9</div>
+                                <div class="pm-db-val">ведущие аналитики</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Средн.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">10</div>
+                                <div class="pm-db-val">авторитетные источники</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Средн.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">11</div>
+                                <div class="pm-db-val">по мнению экспертов</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Средн.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">12</div>
+                                <div class="pm-db-val">одобрено специалистами</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Средн.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">13</div>
+                                <div class="pm-db-val">рекомендовано врачами</div><span
+                                    class="pm-db-tag cbr">Высок.</span>
+                            </div>
+                            <div class="pm-db-row">
+                                <div class="pm-db-num">14</div>
+                                <div class="pm-db-val">статистика подтверждает</div><span class="pm-db-tag"
+                                    style="background:#fef3c7;color:#92400e">Средн.</span>
+                            </div>
+                            <div class="pm-db-footer"><span class="material-symbols-rounded">psychology</span> Нечёткий
+                                поиск: учитываются склонения, разные формы глаголов</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /patterns-container -->
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- СКРИПТЫ (порядок загрузки важен)                    -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <script src="js/state.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/extension.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/pro.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/whitelist.js"></script>
+    <script src="js/customization.js"></script>
+    <script src="js/demo.js"></script>
+    <script src="js/patterns.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

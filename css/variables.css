@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS — Цифровой Иммунитет v2.0
+   ═══════════════════════════════════════════════ */
+
+:root {
+    /* ── Основные цвета ── */
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-bg: #eff6ff;
+    --primary-border: #dbeafe;
+
+    /* ── Семантические ── */
+    --green: #10b981;
+    --green-bg: #dcfce7;
+    --green-border: #bbf7d0;
+    --green-dark: #166534;
+
+    --yellow: #f59e0b;
+    --yellow-bg: #fef3c7;
+    --yellow-border: #fde68a;
+    --yellow-dark: #92400e;
+
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --red-dark: #991b1b;
+
+    /* ── Нейтральные ── */
+    --white: #ffffff;
+    --bg-body: #f8fafc;
+    --bg-dark: #0f172a;
+    --bg-dark-mid: #1e293b;
+    --bg-extension: #1a1a2e;
+
+    --text-dark: #1e293b;
+    --text-mid: #475569;
+    --text-gray: #64748b;
+    --text-muted: #94a3b8;
+    --text-faint: #cbd5e1;
+
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+
+    /* ── Тени ── */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+    --shadow-md: 0 4px 15px rgba(0, 0, 0, .08);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, .12);
+    --shadow-xl: 0 25px 60px rgba(0, 0, 0, .18);
+    --shadow-glow-blue: 0 0 30px rgba(59, 130, 246, .25);
+    --shadow-glow-red: 0 0 30px rgba(239, 68, 68, .25);
+
+    /* ── PRO-градиент ── */
+    --pro-gradient: linear-gradient(135deg, #FFD700, #FDB931);
+    --pro-text: #8a6d3b;
+
+    /* ── Радиусы ── */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+    --radius-full: 9999px;
+
+    /* ── Переходы ── */
+    --transition-fast: .15s ease;
+    --transition: .25s ease;
+    --transition-smooth: .35s cubic-bezier(.4, 0, .2, 1);
+
+    /* ── Типографика ── */
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', 'Monaco', monospace;
+}
